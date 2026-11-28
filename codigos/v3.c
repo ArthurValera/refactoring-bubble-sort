@@ -1,0 +1,29 @@
+#include "bubble.h"
+
+void bubble_v3(int v[], int n) {
+    for (int lim = n - 1; lim > 0; lim--) {
+        for (int j = 0; j < lim; j++) {
+            if (v[j] > v[j + 1]) {
+                int aux = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = aux;
+            }
+        }
+    }
+}
+
+u64 bubble_v3_conta(int v[], int n) {
+    u64 p = 0;
+    int lim, j;
+    for (p += 2, lim = n - 1; p += 1, lim > 0; p += 1, lim--) {  /* n - 1, lim = | lim > | lim-- */
+        for (p += 1, j = 0; p += 1, j < lim; p += 1, j++) {      /* j = | j < | j++ */
+            p += 4;                          /* v[j], j + 1, v[j + 1], > */
+            if (v[j] > v[j + 1]) {
+                int aux = v[j];      p += 2; /* aux =, v[j] */
+                v[j] = v[j + 1];     p += 4; /* v[j], =, j + 1, v[j + 1] */
+                v[j + 1] = aux;      p += 3; /* j + 1, v[j + 1], = */
+            }
+        }
+    }
+    return p;
+}

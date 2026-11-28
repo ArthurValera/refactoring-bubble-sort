@@ -79,18 +79,35 @@ def plota(dados, campo, arquivo, titulo, subtitulo, ylabel, fmt_rotulo, pos_lege
     fig, ax = plt.subplots(figsize=(9, 5.2), dpi=150)
     fig.patch.set_facecolor("white")
 
+    rotulos = []
     for k, (versao, linhas) in enumerate(dados.items()):
         xs = [r["n"] for r in linhas]
         ys = [r[campo] for r in linhas]
         cor = CORES[k % len(CORES)]
         ax.plot(xs, ys, color=cor, linewidth=2, marker=MARCADORES[k % len(MARCADORES)],
                 markersize=6, markeredgecolor="white", markeredgewidth=1.2, label=versao)
-        # rotulo direto no ultimo ponto (nome da versao + valor), em cor de texto
-        ax.annotate(f"{versao}  {fmt_rotulo(ys[-1])}", (xs[-1], ys[-1]),
-                    xytext=(8, 0), textcoords="offset points", va="center",
-                    fontsize=9.5, color=TEXTO)
+        rotulos.append((ys[-1], xs[-1], f"{versao}  {fmt_rotulo(ys[-1])}"))
 
     estilo(ax, titulo, subtitulo, ylabel)
+
+    # rotulo direto no ultimo ponto (nome da versao + valor), em cor de texto.
+    # Quando versoes terminam quase no mesmo valor, empurra os rotulos para
+    # nao ficarem um em cima do outro (a linha fina liga rotulo e ponto).
+    y0, y1 = ax.get_ylim()
+    gap = 0.045 * (y1 - y0)
+    rotulos.sort()
+    pos = []
+    for y, _, _ in rotulos:
+        pos.append(max(y, pos[-1] + gap) if pos else y)
+    excesso = pos[-1] - (y1 - gap / 2) if pos else 0
+    if excesso > 0:
+        pos = [p - excesso for p in pos]
+    for (y, x, texto), py in zip(rotulos, pos):
+        ax.annotate(texto, (x, y), xytext=(x * 1.02, py), textcoords="data",
+                    xycoords="data", va="center", fontsize=9.5, color=TEXTO,
+                    annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", color="#bbbbbb", linewidth=0.8,
+                                    shrinkA=0, shrinkB=4) if abs(py - y) > gap * 0.3 else None)
     n_max = max(r["n"] for ls in dados.values() for r in ls)
     ax.set_xlim(0, n_max * 1.15)          # folga a direita para os rotulos
     ax.legend(frameon=False, loc=pos_legenda, labelcolor=TEXTO)

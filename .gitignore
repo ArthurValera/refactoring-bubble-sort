@@ -1,4 +1,5 @@
 *.exe
 teste
 experimento
-CLAUDE.md
+CLAUDE.md.venv/
+__pycache__/

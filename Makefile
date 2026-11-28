@@ -1,8 +1,9 @@
 CC     = gcc
-CFLAGS = -O2 -Wall -Wextra -std=c11
+# -fno-tree-slp-vectorize: ver README, "Observacao sobre o compilador"
+CFLAGS = -O2 -fno-tree-slp-vectorize -Wall -Wextra -std=c11
 
 SRC     = codigos
-VERSOES = $(SRC)/v0.c $(SRC)/v1.c $(SRC)/versoes.c
+VERSOES = $(SRC)/v0.c $(SRC)/v1.c $(SRC)/v2.c $(SRC)/v3.c $(SRC)/versoes.c
 
 all: teste experimento
 

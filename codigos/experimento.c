@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 199309L   /* clock_gettime/CLOCK_MONOTONIC com -std=c11 no Linux */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
