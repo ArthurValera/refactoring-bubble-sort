@@ -23,10 +23,13 @@ PASTA = Path(__file__).resolve().parent
 
 # nome, f(n), texto da f(n), c1, c2, n0   (g(n) = n^2 em todas)
 VERSOES = [
-    ("v0", lambda n: 16 * n * n - 11 * n + 2,               "16n² − 11n + 2",   15, 16, 11),
-    ("v1", lambda n: Fraction(17 * n * n - 5 * n + 4, 2),   "8,5n² − 2,5n + 2",  8,  9,  4),
-    ("v2", lambda n: Fraction(15 * n * n - n + 4, 2),       "7,5n² − 0,5n + 2",  7,  8,  2),
-    ("v3", lambda n: Fraction(15 * n * n - 7 * n - 2, 2),   "7,5n² − 3,5n − 1",  7,  8,  8),
+    ("v0", lambda n: 16 * n * n - 11 * n + 2,               "16n² − 11n + 2",    15, 16, 11),
+    ("v1", lambda n: Fraction(17 * n * n - 5 * n + 4, 2),   "8,5n² − 2,5n + 2",   8,  9,  4),
+    ("v2", lambda n: Fraction(15 * n * n - n + 4, 2),       "7,5n² − 0,5n + 2",   7,  8,  2),
+    ("v3", lambda n: Fraction(15 * n * n - 7 * n - 2, 2),   "7,5n² − 3,5n − 1",   7,  8,  8),
+    ("v4", lambda n: Fraction(13 * n * n - 5 * n - 2, 2),   "6,5n² − 2,5n − 1",   6,  7,  6),
+    ("v5", lambda n: Fraction(9 * n * n + 11 * n - 14, 2),  "4,5n² + 5,5n − 7",   4,  5, 10),
+    ("v6", lambda n: Fraction(9 * n * n + 9 * n - 12, 2),   "4,5n² + 4,5n − 6",   4,  5,  8),
 ]
 
 # mesma paleta de graficos.py (validada: ver README)

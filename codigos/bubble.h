@@ -24,6 +24,15 @@ u64  bubble_v2_conta(int v[], int n);
 void bubble_v3(int v[], int n);
 u64  bubble_v3_conta(int v[], int n);
 
+void bubble_v4(int v[], int n);
+u64  bubble_v4_conta(int v[], int n);
+
+void bubble_v5(int v[], int n);
+u64  bubble_v5_conta(int v[], int n);
+
+void bubble_v6(int v[], int n);
+u64  bubble_v6_conta(int v[], int n);
+
 /* Tabela de versoes usada pelo teste e pelo experimento.
  * Para adicionar a v2, v3...: declarar as funcoes acima e
  * acrescentar uma linha em versoes.c. */

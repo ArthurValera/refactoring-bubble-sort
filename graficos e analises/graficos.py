@@ -110,7 +110,7 @@ def plota(dados, campo, arquivo, titulo, subtitulo, ylabel, fmt_rotulo, pos_lege
                                     shrinkA=0, shrinkB=4) if abs(py - y) > gap * 0.3 else None)
     n_max = max(r["n"] for ls in dados.values() for r in ls)
     ax.set_xlim(0, n_max * 1.15)          # folga a direita para os rotulos
-    ax.legend(frameon=False, loc=pos_legenda, labelcolor=TEXTO)
+    ax.legend(frameon=False, loc=pos_legenda, labelcolor=TEXTO, ncol=4 if "lower" in pos_legenda else 1)
     fig.tight_layout()
     fig.savefig(PASTA / arquivo, facecolor="white")
     plt.close(fig)
@@ -144,10 +144,10 @@ def main():
           lambda y: f"{y:.1f} ms".replace(".", ","), "upper left")
 
     plota(dados, "ns_prim", "tempo_por_f_x_n.png",
-          "Tempo ÷ f(n) × n",
-          "Tempo por primitiva prevista. Se a f(n) está certa, a curva fica parada (horizontal)",
-          "tempo ÷ f(n) (ns por primitiva)",
-          lambda y: f"{y:.4f} ns".replace(".", ","), "lower right")
+        "Tempo ÷ f(n) × n",
+        "Tempo por primitiva prevista. Se a f(n) está certa, a curva fica parada (horizontal)",
+        "tempo ÷ f(n) (ns por primitiva)",
+        lambda y: f"{y:.4f} ns".replace(".", ","), "lower left")
 
 
 if __name__ == "__main__":

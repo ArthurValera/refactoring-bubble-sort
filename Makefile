@@ -3,7 +3,7 @@ CC     = gcc
 CFLAGS = -O2 -fno-tree-slp-vectorize -Wall -Wextra -std=c11
 
 SRC     = codigos
-VERSOES = $(SRC)/v0.c $(SRC)/v1.c $(SRC)/v2.c $(SRC)/v3.c $(SRC)/versoes.c
+VERSOES = $(SRC)/v0.c $(SRC)/v1.c $(SRC)/v2.c $(SRC)/v3.c $(SRC)/v4.c $(SRC)/v5.c $(SRC)/v6.c $(SRC)/versoes.c
 
 all: teste experimento
 
