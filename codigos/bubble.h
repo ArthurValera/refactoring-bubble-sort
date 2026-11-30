@@ -1,8 +1,6 @@
 #ifndef BUBBLE_H
 #define BUBBLE_H
 
-//isso eu deixei com o claudinho
-
 /*
  * Cada versao tem duas funcoes:
  *   bubble_vX(v, n)        -> versao "limpa", usada para medir o tempo

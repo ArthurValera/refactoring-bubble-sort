@@ -39,20 +39,24 @@ Para cada versão e para todo n de 0 a 300, o teste roda a função com contador
 - no **vetor decrescente** e compara com a f(n) do pior caso;
 - no **vetor já ordenado** e compara com a fórmula do melhor caso.
 
-Qualquer diferença aparece como `FALHA contador`. Foi esse teste que mostrou, por exemplo,
-que a fórmula da v3 não vale para n = 0 (ver a seção da v3).
+Qualquer diferença aparece como `FALHA contador`. Foi esse teste que mostrou os casos de
+borda das fórmulas fechadas — como `n = 0` da v3 em diante (onde o laço externo não entra
+e o custo é 3) e `n ≤ 1` no melhor caso da v5 e da v6.
 
 ## Resultado
 
 ```
 $ ./teste
-equivalencia: 2307 entradas testadas em 4 versoes
+equivalencia: 2307 entradas testadas em 7 versoes
 contador v0: OK (n de 0 a 300, decrescente e ordenado)
 contador v1: OK (n de 0 a 300, decrescente e ordenado)
 contador v2: OK (n de 0 a 300, decrescente e ordenado)
 contador v3: OK (n de 0 a 300, decrescente e ordenado)
+contador v4: OK (n de 0 a 300, decrescente e ordenado)
+contador v5: OK (n de 0 a 300, decrescente e ordenado)
+contador v6: OK (n de 0 a 300, decrescente e ordenado)
 TUDO OK
 ```
 
-Todas as versões dão a mesma saída da v0 em todas as entradas, e o contador de cada
-versão bate com a f(n) dela.
+Todas as 7 versões dão a mesma saída da v0 em todas as 2.307 entradas, e o contador de
+cada versão bate exatamente com as fórmulas de pior e melhor caso para todo n de 0 a 300.

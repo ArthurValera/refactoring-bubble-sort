@@ -4,9 +4,8 @@ Junta as secoes de relatorio/ num unico relatorio.pdf (na raiz do projeto).
     .venv/bin/python gera_relatorio.py
 
 Cada arquivo relatorio/NN_*.md e uma secao; entram em ordem pelo numero do nome:
-  10 analise da v0 | 20-29 refatoracoes (21_v1, 22_v2, ..., 29 tabela de evolucao)
+  10 analise da v0 | 20-29 refatoracoes (21_v1 a 26_v6, 29 tabela de evolucao)
   30 testes | 40 experimento | 50 conclusao
-Para a v4, v5, v6: criar 24_v4.md, 25_v5.md, 26_v6.md (entram sozinhos no lugar certo).
 
 Precisa de: pip install markdown weasyprint
 """
@@ -21,7 +20,7 @@ RAIZ = Path(__file__).resolve().parent
 PASTA = RAIZ / "relatorio"
 SAIDA = RAIZ / "relatorio.pdf"
 
-GRUPO = "[nomes do grupo]"
+GRUPO = "Arthur Valera de Castro Guerra, Hennan Heim Falcão, Guilherme Mendonça Silva, Caio Alves de Medeiros"
 
 CSS = """
 @page { size: A4; margin: 2cm 1.8cm;

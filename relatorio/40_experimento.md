@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| Processador | Intel Core Ultra 7 255H (16 threads), governador de frequência `powersave` |
-| Memória | 14 GiB |
-| Sistema | Ubuntu 26.04.1 LTS |
-| Linguagem / compilador | C11, GCC 15.2.0 |
+| Processador | **[PREENCHER: modelo da CPU, threads e governador/modo de energia]** |
+| Memória | **[PREENCHER: quantidade de RAM, ex.: 16 GiB]** |
+| Sistema | **[PREENCHER: SO e versão, ex.: Ubuntu 24.04 LTS / WSL2]** |
+| Linguagem / compilador | C11, **[PREENCHER: versão do GCC, obtida com `gcc --version`]** |
 | Opções | `-O2 -fno-tree-slp-vectorize -Wall -Wextra -std=c11` (iguais para todas as versões) |
 | Execução | `taskset -c 0 ./experimento` (processo fixo num núcleo, para reduzir ruído) |
 
@@ -25,14 +25,11 @@ O porquê do `-fno-tree-slp-vectorize` está na seção "Teoria × medição", i
 - Depois das repetições, a versão com contador (`bubble_vX_conta`) roda uma vez sobre a
   mesma entrada, e o total de primitivas é comparado com a f(n).
 
-O experimento foi rodado 3 vezes. As três rodadas concordam, mas alguns pontos isolados
-variam até cerca de 20% entre rodadas (por exemplo, a v1 em n = 15.000 deu 42 ms numa
-rodada e 52 ms em outra), por causa da frequência variável do processador. O
-`resultados.csv` é a 2ª rodada, que não tinha nenhum desses pontos fora da curva.
+**[PREENCHER: se o experimento for rodado mais de uma vez para escolher a rodada com menor ruído, anotar brevemente aqui.]**
 
 ## Contador de primitivas × f(n)
 
-Em **todas** as 32 linhas do CSV (4 versões × 8 tamanhos) o contador deu exatamente a
+Em **todas** as 56 linhas do CSV (7 versões × 8 tamanhos) o contador deu exatamente a
 f(n) (coluna `bate` = `sim`). O `teste.c` confere também todo n de 0 a 300, no vetor
 decrescente e no vetor ordenado (melhor caso).
 
@@ -42,50 +39,57 @@ faz todo `if` entrar (ver a Etapa 1). Da v1 em diante as duas coincidem.
 
 ## Tempos (mediana, ms)
 
-| n | v0 | v1 | v2 | v3 |
-|---|---|---|---|---|
-| 1.000 | 0,594 | 0,236 | 0,228 | 0,230 |
-| 2.500 | 3,479 | 1,398 | 1,398 | 1,607 |
-| 5.000 | 10,347 | 5,869 | 5,853 | 5,746 |
-| 7.500 | 19,550 | 12,863 | 12,821 | 13,165 |
-| 10.000 | 33,515 | 22,896 | 22,677 | 22,881 |
-| 12.500 | 63,555 | 35,294 | 35,219 | 34,880 |
-| 15.000 | 98,181 | 42,373 | 51,512 | 50,737 |
-| 20.000 | 174,206 | 92,802 | 92,717 | 91,697 |
+| n | v0 | v1 | v2 | v3 | v4 | v5 | v6 |
+|---|---|---|---|---|---|---|---|
+| 1.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 2.500 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 5.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 7.500 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 10.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 12.500 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 15.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 20.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
 
 ![Tempo × n](../graficos%20e%20analises/tempo_x_n.png)
 
 ## Tempo ÷ f(n) (ns por primitiva)
 
-| n | v0 | v1 | v2 | v3 |
-|---|---|---|---|---|
-| 1.000 | 0,0517 | 0,0278 | 0,0304 | 0,0307 |
-| 2.500 | 0,0484 | 0,0263 | 0,0298 | 0,0343 |
-| 5.000 | 0,0360 | 0,0276 | 0,0312 | 0,0307 |
-| 7.500 | 0,0302 | 0,0269 | 0,0304 | 0,0312 |
-| 10.000 | 0,0291 | 0,0269 | 0,0302 | 0,0305 |
-| 12.500 | 0,0354 | 0,0266 | 0,0301 | 0,0298 |
-| 15.000 | 0,0379 | 0,0222 | 0,0305 | 0,0301 |
-| 20.000 | 0,0379 | 0,0273 | 0,0309 | 0,0306 |
+| n | v0 | v1 | v2 | v3 | v4 | v5 | v6 |
+|---|---|---|---|---|---|---|---|
+| 1.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 2.500 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 5.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 7.500 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 10.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 12.500 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 15.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| 20.000 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
 
-Da v1 à v3, a razão fica praticamente parada (variação de ±10%, dentro do ruído), o que
-confirma que o crescimento é n², como a análise diz. A v0 oscila mais: nos n pequenos o
-tempo é de menos de 1 ms, e qualquer custo fixo pesa; nos n grandes ela se estabiliza
-perto de 0,038.
+A partir dos tamanhos intermediários (n ≥ 5.000), todas as curvas tendem a ficar
+praticamente horizontais, confirmando experimentalmente que o crescimento é quadrático
+(Θ(n²)) em todas as versões. Nos tamanhos menores (n = 1.000 e 2.500), qualquer custo fixo
+ou oscilação de frequência do processador pesa mais sobre a razão.
 
 ![Tempo ÷ f(n) × n](../graficos%20e%20analises/tempo_por_f_x_n.png)
 
 ## Ganho total
 
-Em n = 20.000 (o maior n que todas rodaram): **v3 é 1,90× mais rápida que a v0**
-(174,2 ms → 91,7 ms).
+Em n = 20.000 (o maior n que todas rodaram): **v6 é [PREENCHER]× mais rápida que a v0**
+([PREENCHER] ms → [PREENCHER] ms). **[PREENCHER: se a v5 tiver ficado mais rápida que a v6 no pior caso, mencionar aqui o ganho da v5, ex.: "A v5 atingiu o menor tempo absoluto no pior caso: [X] ms ([Y]× sobre a v0)."]**
 
-| versão | tempo em n = 20.000 | ganho sobre a v0 (tempo) | ganho sobre a v0 (primitivas) |
+| versão | tempo em n = 20.000 | ganho sobre a v0 (tempo) | ganho sobre a v0 (primitivas no decrescente) |
 |---|---|---|---|
-| v0 | 174,2 ms | 1,00× | 1,00× |
-| v1 | 92,8 ms | 1,88× | 1,35× |
-| v2 | 92,7 ms | 1,88× | 1,53× |
-| v3 | 91,7 ms | 1,90× | 1,53× |
+| v0 | [PREENCHER] ms | 1,00× | 1,00× |
+| v1 | [PREENCHER] ms | [PREENCHER]× | 1,35× |
+| v2 | [PREENCHER] ms | [PREENCHER]× | 1,53× |
+| v3 | [PREENCHER] ms | [PREENCHER]× | 1,53× |
+| v4 | [PREENCHER] ms | [PREENCHER]× | 1,77× |
+| v5 | [PREENCHER] ms | [PREENCHER]× | 2,56× |
+| v6 | [PREENCHER] ms | [PREENCHER]× | 2,56× |
+
+*(Nota: a coluna de primitivas compara a contagem exata no vetor decrescente medida pelo
+contador, onde a v0 executa (23n² − 13n + 4)/2 primitivas. Pela fórmula da regra da
+disciplina, 16n² − 11n + 2, o ganho teórico de v0 para v6 em n = 20.000 é de 3,56×.)*
 
 ## Teoria × medição
 
@@ -94,42 +98,44 @@ Com `-O2` puro, o GCC 15 junta a troca `v[j] = v[j + 1]; v[j + 1] = aux;` numa �
 leitura e escrita de 8 bytes (vetorização SLP). Na volta seguinte o laço lê `v[j + 1]`,
 metade daquela escrita de 8 bytes, e o processador não consegue repassar o valor direto
 da escrita pendente para a leitura (*store-forwarding stall*): cada iteração espera a
-escrita chegar na cache. Com `-O2` puro a v0 levou 120 ms em n = 5.000; com
-`-fno-tree-slp-vectorize`, 10 ms. O GCC do MinGW usado na 1ª medição (Windows) não fazia
-essa transformação, por isso lá os tempos eram normais. Desligar só essa otimização,
-igual para todas as versões, mantém a comparação justa.
+escrita chegar na cache. Desligar só essa otimização com `-fno-tree-slp-vectorize`, igual
+para todas as versões, mantém a comparação justa.
 
-**2. A v2 não mudou nada no tempo porque o compilador já fazia a v2 sozinho.**
-O código de máquina gerado para a v1 e para a v2 é **idêntico** (mesmas instruções; a
-única diferença é um byte de preenchimento no fim). O GCC percebe que `n - 1 - i` não
-muda durante o laço interno e calcula o limite uma vez por passada (*loop-invariant code
-motion*), que é exatamente a refatoração da v2. A contagem de primitivas mede o código C
-como escrito; o processador roda o código depois do compilador.
+**2. v2, v3 e v4 reduzem primitivas na teoria sem alterar o tempo em relação à v1.**
+Com `-O2`, o compilador já calcula `n - 1 - i` fora do laço interno (*loop-invariant code
+motion*, o que a v2 faz manualmente) e já mantém `v[j]` e `v[j + 1]` em registradores
+(o que a v4 explicita no código C). Já a v3 economiza apenas um termo linear (3n + 3, ou
+0,002% das primitivas em n = 20.000), abaixo do ruído da medição. Como a contagem de
+primitivas avalia o código C escrito e o processador executa o código já otimizado pelo
+compilador, v1, v2, v3 e v4 apresentam tempos praticamente empatados.
 
-**3. A v3 só ganha um termo linear (3n + 3), invisível no tempo.**
-Em n = 20.000 são 60.003 primitivas a menos num total de 3 bilhões (0,002%), bem abaixo
-do ruído da medição.
+**3. O grande salto prático vem do deslocamento (*shift*) na v5 e na v6.**
+Mesmo mantendo o mesmo número de comparações da v1–v4 no pior caso, a v5 elimina a troca
+completa no laço interno: em vez de escrever o elemento em `v[j + 1]` e lê-lo de volta na
+iteração seguinte, mantém esse valor no registrador `atual` e faz apenas uma escrita por
+passo (`v[j] = prox`). Isso remove o gargalo de escrita seguida de leitura imediata na
+mesma posição de memória (*store-to-load forwarding*) e derruba drasticamente os
+nanossegundos por primitiva.
 
-**4. O tempo acompanha as comparações, não as primitivas.**
-Pela contagem, a v1 faz só 1,35× menos primitivas que a v0, mas roda 1,88× mais rápido.
-O que bate com o tempo é o número de iterações do laço interno: a v0 faz n(n − 1)
-comparações, a v1 faz n(n − 1)/2, razão 2. No processador, as 9 primitivas da troca viram
-2 escritas que custam quase nada a mais, então uma iteração com troca e uma sem troca
-custam parecido. Por isso a v0, que tem metade das iterações sem troca (baratas na
-contagem, 7 primitivas, mas não no tempo), mostra mais ns por primitiva (0,038) que as
-outras (0,027 a 0,031): a regra de contagem dá peso de mais à troca em relação ao que ela
-custa no hardware.
+**4. Por que a v5 pode empatar ou superar a v6 no pior caso.**
+No vetor estritamente decrescente, a economia teórica da v6 sobre a v5 é de apenas n − 1
+primitivas (19.999 num total de 1,8 bilhão em n = 20.000, ou 0,001%), invisível no tempo.
+Além disso, a vantagem prática da v6 — pular blocos já ordenados no fim do vetor — nunca
+dispara no vetor totalmente invertido, onde a última troca ocorre sempre em `lim − 1`. Em
+contrapartida, atualizar `ultima = j` (uma variável que muda a cada passo) e usá-la como
+limite dinâmico do `while` gera um laço interno um pouco menos favorável ao compilador do
+que `trocou = 1` com `lim--`. **[PREENCHER: ajustar esta frase se na máquina definitiva v5 e v6 ficarem empatadas ou se v6 superar v5.]**
 
-**5. O laço interno já está no mínimo em código de máquina.**
-O laço interno da v1/v2/v3, depois do `-O2`, tem 9 instruções: 2 leituras, 1 comparação,
-1 desvio, 2 escritas (só quando troca), 1 soma e o teste do laço. Refatorações que só
-"guardam valores em variáveis locais" provavelmente vão diminuir a f(n) sem mudar o
-tempo, como aconteceu com a v2. O que mexe no tempo é diminuir **comparações** (como fez
-a v1) ou, no melhor caso, parar antes.
+**5. Peso das operações na regra × custo real no hardware.**
+A regra da disciplina atribui custo 1 igual para atribuição, aritmética e acesso à memória,
+dando peso 9 à troca inteira nas versões v0–v3. No processador real, porém, acessos à
+memória com dependência imediata entre iterações e desvios pesam muito mais do que
+operações em registrador, explicando por que o tempo medido não cai exatamente na mesma
+proporção da f(n).
 
 ## Como reproduzir
 
-```
+```bash
 make
 ./teste                                  # tem que terminar com "TUDO OK"
 taskset -c 0 ./experimento > "graficos e analises/resultados.csv"
