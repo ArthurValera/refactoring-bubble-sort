@@ -103,13 +103,13 @@ def plota(dados, campo, arquivo, titulo, subtitulo, ylabel, fmt_rotulo, pos_lege
     if excesso > 0:
         pos = [p - excesso for p in pos]
     for (y, x, texto), py in zip(rotulos, pos):
-        ax.annotate(texto, (x, y), xytext=(x * 1.02, py), textcoords="data",
-                    xycoords="data", va="center", fontsize=9.5, color=TEXTO,
+        ax.annotate(texto, (x, y), xytext=(x * 1.04, py), textcoords="data",
+                    xycoords="data", va="center", ha="left", fontsize=9.5, color=TEXTO,
                     annotation_clip=False,
                     arrowprops=dict(arrowstyle="-", color="#bbbbbb", linewidth=0.8,
-                                    shrinkA=0, shrinkB=4) if abs(py - y) > gap * 0.3 else None)
+                                    shrinkA=2, shrinkB=4, relpos=(0, 0.5)) if abs(py - y) > gap * 0.3 else None)
     n_max = max(r["n"] for ls in dados.values() for r in ls)
-    ax.set_xlim(0, n_max * 1.15)          # folga a direita para os rotulos
+    ax.set_xlim(0, n_max * 1.22)          # folga a direita para os rotulos
     ax.legend(frameon=False, loc=pos_legenda, labelcolor=TEXTO, ncol=4 if "lower" in pos_legenda else 1)
     fig.tight_layout()
     fig.savefig(PASTA / arquivo, facecolor="white")
@@ -144,10 +144,10 @@ def main():
           lambda y: f"{y:.1f} ms".replace(".", ","), "upper left")
 
     plota(dados, "ns_prim", "tempo_por_f_x_n.png",
-        "Tempo ÷ f(n) × n",
-        "Tempo por primitiva prevista. Se a f(n) está certa, a curva fica parada (horizontal)",
-        "tempo ÷ f(n) (ns por primitiva)",
-        lambda y: f"{y:.4f} ns".replace(".", ","), "lower left")
+          "Tempo ÷ f(n) × n",
+          "Tempo por primitiva prevista. Se a f(n) está certa, a curva fica parada (horizontal)",
+          "tempo ÷ f(n) (ns por primitiva)",
+          lambda y: f"{y:.4f} ns".replace(".", ","), "lower left")
 
 
 if __name__ == "__main__":

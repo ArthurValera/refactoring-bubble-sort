@@ -50,7 +50,7 @@ table { border-collapse: collapse; margin: 0.6em 0; page-break-inside: avoid; }
 th, td { border: 1px solid #d5d8dc; padding: 3px 9px; text-align: right; }
 th { background: #f0f2f5; }
 td:first-child, th:first-child { text-align: left; }
-img { width: 100%; margin: 0.6em 0 0.2em; page-break-inside: avoid; }
+img { display: block; width: 92%; margin: 0.4em auto 0.2em; page-break-inside: avoid; }
 p > em:only-child { color: #555; font-size: 9.5pt; }
 """
 

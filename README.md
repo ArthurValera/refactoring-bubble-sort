@@ -110,16 +110,16 @@ Da v1 em diante o vetor decrescente faz o `if` entrar sempre, então a f(n) da r
 
 No melhor caso (vetor já ordenado), `v0`–`v4` continuam Θ(n²), enquanto `v5` (9n + 2) e `v6` (9n + 3) caem para **Θ(n)**.
 
-## Estado do projeto (30/11/2026)
+## Estado do projeto (02/12/2026)
 
 | etapa | situação |
 |---|---|
 | 1. Análise da v0 | **feita** (`relatorio/10_analise_v0.md`), com tabela e gráfico das três curvas |
 | 2. Refatorações | **feita** (`v1` a `v6`: `21_v1.md` a `26_v6.md`, `29_evolucao.md` e `theta_v0.png` a `theta_v6.png`) |
 | 3. Correção | **feita** (`teste.c`: 2.307 entradas + contador em todas as 7 versões; `relatorio/30_testes.md`) |
-| 4. Experimento | **pendente medição na máquina definitiva** (rodar `./experimento` com v0–v6, atualizar `graficos.py` e preencher `relatorio/40_experimento.md`) |
-| 5. Conclusão | **pendente fechar com os números finais** (`relatorio/50_conclusao.md`) |
-| Relatório | preencher os nomes em `GRUPO` no `gera_relatorio.py`, remover qualquer `[A FAZER]`/`[PREENCHER]` e rodar `.venv/bin/python gera_relatorio.py` |
+| 4. Experimento | **feita** (`resultados.csv`, `tempo_x_n.png`, `tempo_por_f_x_n.png` e `relatorio/40_experimento.md` — AMD Ryzen 5 3400G, Ubuntu 24.04.4 LTS, GCC 13.3.0) |
+| 5. Conclusão | **feita** (`relatorio/50_conclusao.md`) |
+| Relatório | **gerado** em `relatorio.pdf` via `.venv/bin/python gera_relatorio.py` |
 
 ## Checklist para fechar na máquina definitiva
 
