@@ -120,11 +120,3 @@ No melhor caso (vetor já ordenado), `v0`–`v4` continuam Θ(n²), enquanto `v5
 | 4. Experimento | **feita** (`resultados.csv`, `tempo_x_n.png`, `tempo_por_f_x_n.png` e `relatorio/40_experimento.md` — AMD Ryzen 5 3400G, Ubuntu 24.04.4 LTS, GCC 13.3.0) |
 | 5. Conclusão | **feita** (`relatorio/50_conclusao.md`) |
 | Relatório | **gerado** em `relatorio.pdf` via `.venv/bin/python gera_relatorio.py` |
-
-## Checklist para fechar na máquina definitiva
-
-1. `make clean && make && ./teste` (confirmar `TUDO OK` nas 7 versões).
-2. `taskset -c 0 ./experimento > "graficos e analises/resultados.csv"`.
-3. `.venv/bin/python "graficos e analises/graficos.py"` (regenera `tempo_x_n.png` e `tempo_por_f_x_n.png`).
-4. Preencher `relatorio/40_experimento.md` (ambiente, tabelas e ganho total) e `relatorio/50_conclusao.md`.
-5. Conferir os nomes em `GRUPO` no `gera_relatorio.py` e rodar `.venv/bin/python gera_relatorio.py`.
